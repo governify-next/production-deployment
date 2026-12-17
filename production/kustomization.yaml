@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: governify-production
 resources:
   # Reviewed public base; updates are deliberate.
-  - https://github.com/governify-next/k8s-infrastructure//base?ref=1523f63bff2b6b1856393317c48adca5df564c11
+  - https://github.com/governify-next/k8s-infrastructure//base?ref=8f0970cb5a19a73e437bb288c45d24184c08672d
 transformers:
   - strimzi-rbac.yaml
 patches:
@@ -53,35 +53,41 @@ patches:
           kubernetes.io/arch: amd64
 images:
   - name: governifynext/authenticator
-    newTag: v1.3.0
-    digest: sha256:290c87430f4b58b2aefb7375f5b0571d26b36b297916ff5c4a11853ba50246bc
-  - name: governifynext/scope-manager
-    newTag: v1.3.0
-    digest: sha256:6aa85e69504446351ea6418337302b1c642e71f02aebce1166e7f3d4082233e5
-  - name: governifynext/registry
-    newTag: v1.2.0
-    digest: sha256:567df9a1c8655041395df572232263cf174ccaa12f9ed6bd4f6c2029a97e9793
-  - name: governifynext/computer
-    newTag: v1.2.0
-    digest: sha256:ed4e81a2b7ffa9bd8c1042634283fc41bfa09abbfa1e0f56bd7a93da441522d3
-  - name: governifynext/fetcher
-    newTag: v1.3.0
-    digest: sha256:c1832e8cc9f8aef2a915941a95b848151282fd350514200ad3da1985ac4cfece
-  - name: governifynext/director
-    newTag: v1.2.0
-    digest: sha256:07766cda67c74e736e55ff1b9e11d2463e5fa19de36ecec8254ef6c7c17f4f54
-  - name: governifynext/join-backend
-    newTag: v1.3.0
-    digest: sha256:d7ffa0278c792bc11ff7daa1ff7ddf26057b98f34be87a3da5394047d7935f79
-  - name: governifynext/join-frontend
-    newTag: v1.2.0
-    digest: sha256:b64807d3f5aff272205a16ea122567fc88dda945837cafac66a0ff600bc41008
-  - name: governifynext/frontend
     newTag: v1.4.0
-    digest: sha256:1679d171900256062c8fb5b3302f53d5f520bb861428fa13b9a63bc4641d6623
+    digest: sha256:fb3c94d16349cd66dd8519db89138e98e0197f019a76275a717ba69a6625c7a4
+  - name: governifynext/scope-manager
+    newTag: v1.4.0
+    digest: sha256:aeb437d22cc1d88c15a9a52aee717aff57788fc3d8a7a6924036d9d392608397
+  - name: governifynext/registry
+    newTag: v1.4.0
+    digest: sha256:30578b74f0fb8b341871b36a13d70ae4ed85822b8253855bfae625d07f7da615
+  - name: governifynext/computer
+    newTag: v1.3.0
+    digest: sha256:2ca667a504248bfc74c18d2f17f9286581bfebf4d362e0942e916fc8efcf2718
+  - name: governifynext/fetcher
+    newTag: v1.4.0
+    digest: sha256:379928d973a0181e776720cbdf51ca4d7974f02cc90bd090a7070464781d472d
+  - name: governifynext/director
+    newTag: v1.3.0
+    digest: sha256:85f1b37b53d0f8f0b59ad7db6f701fd015e0aabf2b9642ecd8fd7a8cdd089ae0
+  - name: governifynext/join-backend
+    newTag: v1.4.0
+    digest: sha256:e48f650b112fc1b838dd2e18e44aa3ef9c3fb99dcdde78751f60e14ea19864ef
+  - name: governifynext/join-frontend
+    newTag: v1.3.0
+    digest: sha256:8bc18a46e1abebd3caf701826588598b542d2b1dcc2b7013e8bce9395bae95e5
+  - name: governifynext/frontend
+    newTag: v1.5.0
+    digest: sha256:d4ccc6cf28ce0ba51fb97c9523a40b798fafc20e3ee20c5e1178f52dc8bdf278
   - name: governifynext/reporter
-    newTag: v1.2.0
-    digest: sha256:22216d19bffcc99a505ceda81a8b5f06506b50b6154e4742762d4c7a83c66c39
+    newTag: v1.3.0
+    digest: sha256:cefa124c65af9d0b5e9be79c6edc15b427bb66371c7db0994843bdef66b764d8
+  - name: governifynext/notifier
+    newTag: v1.1.0
+    digest: sha256:ffed3677903ef7af0be45f5a4f7e6a8717b10e0c094fa8b60816092a231b5294
+  - name: governifynext/influx-reporter
+    newTag: v1.0.0
+    digest: sha256:39efd8e60f8d9e2db1f96b756d635508b24f1e4493b1de9b4c93e5a855232a95
   - name: mongo
     newTag: "8.0"
     digest: sha256:6c108efd306c66a7eb58e0b4042c2fcffb4a4980dac111039c59fd714db6a69b
@@ -92,5 +98,5 @@ images:
     newTag: 3.9-core
     digest: sha256:3bf542fdc462b568738795087233407686932fdfdec369c86860760df9b5c1cc
   - name: governifynext/reporter-grafana
-    newTag: v1.2.0
-    digest: sha256:90c221e3c3a58f479135993f960cf01b1933b9ebce9d1b2a9c2b86e59c629c3d
+    newTag: v1.3.0
+    digest: sha256:26190b72320daffac2ba2b7e7acf60c41a3a2ff752a2bba4b461dbbdf3686386

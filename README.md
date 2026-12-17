@@ -7,17 +7,13 @@ This repository prepares the deployment. Creating or cloning it does not deploy 
 ## What is pinned
 
 `production/kustomization.yaml` imports the public infrastructure base at commit
-`1523f63bff2b6b1856393317c48adca5df564c11`.
+`8f0970cb5a19a73e437bb288c45d24184c08672d`.
 
-The following services use the published `v1.1.0` images, with immutable SHA-256 digests: authenticator, scope-manager, registry, computer, fetcher, director, join-backend, join-frontend, frontend, and reporter.
+The production overlay pins all 13 Governify images by release tag and SHA-256 digest in `production/kustomization.yaml`. Keep Reporter and its Grafana image on matching release tags. The Grafana image bundles the compliance ranking panel under `/opt/governify/plugins`, outside the persistent data volume.
 
-Grafana uses `governifynext/reporter-grafana:v1.1.0`, published alongside Reporter by its release workflow and also pinned by digest. This image is based on Grafana 13.0.1 and includes the Governify compliance ranking panel. The plugin lives under `/opt/governify/plugins`, outside the persistent data volume; the image enables loading that unsigned plugin explicitly.
+MongoDB 8.0, Redis 8.2, and InfluxDB 3.9-core are also pinned by digest.
 
-MongoDB 8.0, Redis 8.2, and InfluxDB 3.9-core are also pinned by digest. The complete image references live in one place: `production/kustomization.yaml`.
-
-The pinned public base uses `governifynext/reporter-grafana`; the production image entry pins its release tag and digest directly. Keep Reporter and its Grafana image on matching release tags. Reporter v1.1.0 was released from develop commit `b0ac588abb2fb59ec8b9b8148341852ffa331d8b` on 2026-09-16.
-
-Application source is the released code, including the feature set present in `develop` when v1.1.0 was prepared. Later feature-branch changes are not included.
+Before upgrading, add `authenticator_client_secret`, `resend_api_key`, and `resend_from_email` to the existing `governify-secrets` Secret. Use a verified Resend sender address. Notifier and Influx Reporter are internal services.
 
 Production has its own Strimzi operator, RBAC, Kafka broker and 50 GiB storage.
 Only the Strimzi 1.3.0 CRDs are shared through `argocd/strimzi-crds.yaml`, installed
