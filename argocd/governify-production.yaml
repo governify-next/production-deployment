@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/governify-next/production-deployment.git
-    targetRevision: main
+    targetRevision: uom-deployment
     path: production
   destination:
     server: https://kubernetes.default.svc

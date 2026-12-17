@@ -1,6 +1,6 @@
 # Governify production deployment
 
-Private configuration for a second Governify installation at `*.next.governify.io`, in namespace `governify-production`.
+Private configuration for the UoM Governify installation at `*.uom.next.governify.io`, in namespace `governify-production`.
 
 This repository prepares the deployment. Creating or cloning it does not deploy anything. Applying the Argo CD Application enables automatic synchronization.
 
@@ -27,19 +27,19 @@ This setting requires a Join Backend release containing the repository uniquenes
 
 | Service | URL |
 | --- | --- |
-| frontend | https://frontend.next.governify.io |
-| authenticator | https://authenticator.next.governify.io |
-| scope-manager | https://scope-manager.next.governify.io |
-| registry | https://registry.next.governify.io |
-| computer | https://computer.next.governify.io |
-| fetcher | https://fetcher.next.governify.io |
-| reporter | https://reporter.next.governify.io |
-| director | https://director.next.governify.io |
-| join-backend | https://join-backend.next.governify.io |
-| join-frontend | https://join.next.governify.io |
-| grafana | https://grafana.next.governify.io |
+| frontend | https://frontend.uom.next.governify.io |
+| authenticator | https://authenticator.uom.next.governify.io |
+| scope-manager | https://scope-manager.uom.next.governify.io |
+| registry | https://registry.uom.next.governify.io |
+| computer | https://computer.uom.next.governify.io |
+| fetcher | https://fetcher.uom.next.governify.io |
+| reporter | https://reporter.uom.next.governify.io |
+| director | https://director.uom.next.governify.io |
+| join-backend | https://join-backend.uom.next.governify.io |
+| join-frontend | https://join.uom.next.governify.io |
+| grafana | https://grafana.uom.next.governify.io |
 
-Create DNS records for these names pointing to the existing ingress controller. A wildcard DNS record for `*.next.governify.io` is sufficient unless a more specific record overrides it.
+Create DNS records for these names pointing to the UoM ingress controller. A wildcard DNS record for `*.uom.next.governify.io` is sufficient unless a more specific record overrides it.
 
 The ingress lists each hostname explicitly. It uses the existing Traefik `websecure` entrypoint and ACME resolver `default`, which obtains certificates for the listed hosts. It does not request a wildcard TLS certificate.
 
@@ -69,13 +69,13 @@ Use independent production JWT, service-client, database-token, Grafana, and adm
 
 Register these OIDC redirect URIs with the Google OIDC application used by the production credentials:
 
-- `https://authenticator.next.governify.io/api/v1/users/oidc/callback`
-- `https://scope-manager.next.governify.io/api/v1/users/oidc/callback`
+- `https://authenticator.uom.next.governify.io/api/v1/users/oidc/callback`
+- `https://scope-manager.uom.next.governify.io/api/v1/users/oidc/callback`
 
 Configure the GitHub App for:
-`https://join-backend.next.governify.io/api/v1/integrations/github/callback`.
+`https://join-backend.uom.next.governify.io/api/v1/integrations/github/callback`.
 
-The inherited GitHub App slug is `governify-next`. If production uses a separate GitHub App, add its `GITHUB_APP_SLUG` to the Join Backend patch in `production/public-urls.yaml`, and supply that app's credentials in the Secret. Ensure provider configuration also continues to support the existing development installation.
+The configured GitHub App slug is `governify-next-production`. If UoM uses a separate GitHub App, update its `GITHUB_APP_SLUG` to the Join Backend patch in `production/public-urls.yaml`, and supply that app's credentials in the Secret. Ensure provider configuration also continues to support the existing development installation.
 
 ## Deploy with Argo CD when ready
 
@@ -90,7 +90,7 @@ kubectl --context "$PRODUCTION_CONTEXT" apply -f secrets.yaml
 kubectl --context "$PRODUCTION_CONTEXT" apply -f argocd/governify-production.yaml
 ```
 
-The Application tracks this repository's `main` branch and `production` directory. Automatic sync, pruning, and self-healing start as soon as the Application is applied. Shared-resource detection helps catch accidental overlap with another Argo CD Application.
+The Application tracks this repository's `uom-deployment` branch and `production` directory. Automatic sync, pruning, and self-healing start as soon as the Application is applied. Shared-resource detection helps catch accidental overlap with another Argo CD Application.
 
 For standard Kubernetes, set the Application's `spec.source.path` to `platform/kubernetes`.
 
